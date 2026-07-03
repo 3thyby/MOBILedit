@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">تحميل MOBILedit Forensic Ultra - أحدث إصدار</title>
+    <!-- Google Fonts & Tailwind CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#090d16',
+                            card: '#111827',
+                            neonCyan: '#06b6d4',
+                            neonPurple: '#a855f7',
+                            neonGreen: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #05070c;
+            transition: background-color 0.3s ease;
+        }
+        html[lang="en"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Neon glows and cyber decorations */
+        .neon-border {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        .neon-border-purple {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* Added Styling for Custom lock-gate-box to match design language */
+        .lock-gate-box {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(9, 13, 22, 0.97);
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            z-index: 30;
+            transition: all 0.5s ease-in-out;
+        }
+        .lock-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 12px rgba(220, 38, 38, 0.4);
+        }
+        .btn-youtube-sub {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background-color: #dc2626;
+            color: #ffffff;
+            font-weight: 850;
+            padding: 0.9rem 1.75rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px -3px rgba(220, 38, 38, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            margin-top: 1rem;
+            font-size: 14px;
+        }
+        .btn-youtube-sub:hover {
+            background-color: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -3px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Decorative Grids & Glows -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-white font-extrabold tracking-wider text-lg block">MOBILedit</span>
+                    <span class="text-cyan-400 text-xs font-semibold tracking-widest block -mt-1">FORENSIC ULTRA</span>
+                </div>
+            </div>
+
+            <!-- Header Badges and Controls -->
+            <div class="flex items-center gap-3">
+                <!-- Language Switcher Button -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 px-3.5 py-1.5 rounded-full transition-all duration-300 hover:border-cyan-500/50">
+                    <i class="fa-solid fa-globe text-cyan-400 text-sm"></i>
+                    <span id="lang-btn-text" class="text-xs font-semibold">English</span>
+                </button>
+
+                <!-- Quick Status Badge -->
+                <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-full">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-emerald-400 text-xs font-medium" data-i18n="badgeSafe">آمن ومفحوص 100%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 relative z-10">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
+                <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full text-cyan-400 text-sm font-semibold mb-2">
+                    <i class="fa-solid fa-circle-down animate-bounce"></i>
+                    <span data-i18n="badgeDownload">تنزيل برابط مباشر وموثوق</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight" data-i18n="heroTitle">
+                    تحميل برنامج <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent text-glow">MOBILedit Forensic Ultra</span>
+                </h1>
+                <p class="text-slate-400 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroDesc">
+                    الأداة الأقوى والأكثر ثقة عالمياً في مجال التحقيق الجنائي الرقمي، وفحص الهواتف الذكية، واستخراج كامل البيانات والنسخ الاحتياطية وتجاوز أنظمة القفل وحماية الأجهزة بنجاح.
+                </p>
+
+                <!-- Action CTA & Trust points -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#downloads" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-cyan-500/20 text-center flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-download text-lg"></i>
+                        <span data-i18n="btnGoDownloads">الانتقال لروابط التحميل</span>
+                    </a>
+                    <a href="#how-to-install" class="px-8 py-4 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold rounded-xl transition-all duration-300 text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span data-i18n="btnHowInstall">دليل التثبيت والـتفعيل</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:ms-0 lg:me-auto">
+                    <div>
+                        <span class="block text-2xl font-bold text-white tracking-tight" id="hero-downloads-stat">+4,850</span>
+                        <span class="block text-slate-500 text-xs mt-1" data-i18n="statDownloads">إجمالي التحميلات</span>
+                    </div>
+                    <div class="border-x border-slate-800/80">
+                        <span class="block text-2xl font-bold text-cyan-400 tracking-tight" id="hero-version-stat">v10.1</span>
+                        <span class="block text-slate-500 text-xs mt-1" data-i18n="statUpdate">آخر تحديث مستقر</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-purple-400 tracking-tight">100%</span>
+                        <span class="block text-slate-500 text-xs mt-1" data-i18n="statActivated">نسخة كاملة ومفعّلة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sleek Interactive Graphic Card (Phone Extraction Simulation) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-full max-w-sm bg-slate-900/40 p-6 rounded-3xl border border-slate-800/80 relative overflow-hidden backdrop-blur-sm shadow-2xl">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"></div>
+                    <!-- Cyber matrix header -->
+                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        </div>
+                        <span class="text-[10px] text-cyan-500/80 font-mono tracking-wider">SYSTEM_DIAG_OK</span>
+                    </div>
+
+                    <!-- Interactive Extraction Animation -->
+                    <div class="relative py-8 flex flex-col items-center justify-center">
+                        <!-- Mobile Phone Outer Shield -->
+                        <div class="w-36 h-64 border-4 border-slate-700 rounded-[2.5rem] bg-slate-950 flex flex-col items-center justify-between p-4 relative shadow-[0_0_40px_rgba(6,182,212,0.1)]">
+                            <!-- Phone Notch/Speaker -->
+                            <div class="w-16 h-4 bg-slate-700 rounded-b-xl absolute top-0"></div>
+                            
+                            <!-- Analysis Status Screen -->
+                            <div class="w-full h-full flex flex-col justify-center items-center text-center space-y-3 mt-4">
+                                <i class="fa-solid fa-microchip text-3xl text-cyan-400 animate-pulse"></i>
+                                <span class="text-[11px] font-mono text-slate-400 tracking-wider" data-i18n="extractionTitle">SECURE EXTRACTION</span>
+                                <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyan-400 to-purple-500 h-full w-[85%] rounded-full animate-pulse"></div>
+                                </div>
+                                <span class="text-[10px] font-mono text-emerald-400" data-i18n="extractionStatus">STATUS: READY TO EXTRACT</span>
+                            </div>
+                        </div>
+
+                        <!-- Scan waves -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="w-56 h-56 rounded-full border border-cyan-500/20 animate-ping absolute"></div>
+                            <div class="w-44 h-44 rounded-full border border-purple-500/30 animate-pulse absolute"></div>
+                        </div>
+                    </div>
+
+                    <!-- Details badge -->
+                    <div class="mt-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/60 text-center">
+                        <span class="text-xs text-slate-400 block mb-1" data-i18n="extractionEngine">محرك الاستخراج الرقمي</span>
+                        <span class="text-sm font-bold text-white">Full Logical & Physical Dump Support</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="sectionSpecsTitle">تفاصيل الملف ومتطلبات التشغيل</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- File Info Table -->
+                <div class="bg-slate-900/30 p-6 rounded-2xl border border-slate-800/80 backdrop-blur-sm">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-file-medical text-cyan-400"></i>
+                        <span data-i18n="specsFileInfo">بيانات ملف التحميل المرفق</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b border-slate-800/50">
+                            <span class="text-slate-400 text-sm" data-i18n="specsVersion">إصدار البرنامج الحالي</span>
+                            <span class="text-white font-mono text-sm font-semibold" id="table-version">v10.1.0.28</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-slate-800/50">
+                            <span class="text-slate-400 text-sm" data-i18n="specsSize">حجم الملف المضغوط</span>
+                            <span class="text-cyan-400 font-mono text-sm font-semibold" id="table-size">485 MB</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-slate-800/50">
+                            <span class="text-slate-400 text-sm" data-i18n="specsArch">نواة التشغيل المدعومة</span>
+                            <span class="text-white text-sm font-semibold">64-bit (فقط)</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-slate-400 text-sm" data-i18n="specsPass">كلمة مرور فك الضغط</span>
+                            
+                            <!-- Locked password wrapper -->
+                            <div id="password-container" class="relative">
+                                <!-- Locked Button -->
+                                <button id="btn-unlock-password" onclick="likeAndUnlockPassword()" class="bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white text-xs px-3.5 py-1.5 rounded-lg border border-red-500/20 font-bold shadow-lg shadow-red-500/10 transition-all duration-300 flex items-center gap-2">
+                                    <span data-i18n="lockBtnText">🔴 اضغط لايك وفتح كلمة المرور</span>
+                                    <i class="fa-brands fa-youtube text-sm"></i>
+                                </button>
+                                
+                                <!-- Unlocked State (Hidden initially) -->
+                                <span id="unlocked-password-el" class="hidden bg-slate-800/80 text-yellow-400 font-mono text-sm px-3 py-1 rounded-md border border-slate-700/50 font-semibold">
+                                    <span id="table-password">123</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Requirements Card -->
+                <div class="bg-slate-900/30 p-6 rounded-2xl border border-slate-800/80 backdrop-blur-sm">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-purple-400"></i>
+                        <span data-i18n="specsSysReq">متطلبات النظام لتشغيل مستقر</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start py-1">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20 text-purple-400">
+                                <i class="fa-brands fa-windows text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-sm font-bold" data-i18n="reqOsTitle">نظام التشغيل المدعوم</h4>
+                                <p class="text-slate-400 text-xs mt-0.5" data-i18n="reqOsDesc">ويندوز 10 / ويندوز 11 (64 بت فقط) بآخر التحديثات.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start py-1">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20 text-purple-400">
+                                <i class="fa-solid fa-microchip text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-sm font-bold" data-i18n="reqCpuTitle">المعالج المطلوب (CPU)</h4>
+                                <p class="text-slate-400 text-xs mt-0.5" data-i18n="reqCpuDesc">Intel Core i3 أو أعلى / AMD Ryzen 3 أو ما يعادله على الأقل.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start py-1">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20 text-purple-400">
+                                <i class="fa-solid fa-memory text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white text-sm font-bold" data-i18n="reqRamTitle">الذاكرة العشوائية (RAM)</h4>
+                                <p class="text-slate-400 text-xs mt-0.5" data-i18n="reqRamDesc">8 جيجابايت كحد أدنى (يفضل 16 جيجابايت لضمان سرعة الفحص).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="downloads" class="mb-20 scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-cyan-400 text-sm font-bold uppercase tracking-wider block mb-2" data-i18n="downloadsSub">DOWNLOAD CENTER</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="downloadsTitle">روابط وسيرفرات التحميل المتعددة</h2>
+                <p class="text-slate-400 text-sm mt-3 max-w-xl mx-auto" data-i18n="downloadsDesc">
+                    اختر السيرفر المناسب لك للتحميل بأعلى سرعة مدعومة. جميع الروابط يتم تحديثها ومراجعتها بانتظام لضمان الاستمرارية والأمان.
+                </p>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-slate-900/30 rounded-3xl p-8 border border-slate-800/80 backdrop-blur-md relative overflow-hidden">
+                <!-- Decorative neon glow -->
+                <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl"></div>
+
+                <!-- Custom Youtube Subscribe to Unlock Overlay (Updated with User Injected Block) -->
+                <div id="lock-gate" class="lock-gate-box">
+                    <div class="lock-title" data-i18n="lockHeader">🔒 الروابط مغلقة!</div>
+                    <p style="font-size: 13px; color: #aaa; margin-bottom: 5px;" data-i18n="lockDesc">يجب عليك الاشتراك في قناتنا على اليوتيوب أولاً للوصول إلى سيرفرات التحميل الحصرية والمباشرة.</p>
+                    <a href="https://www.youtube.com/1bys?sub_confirmation=1" target="_blank" class="btn-youtube-sub" id="subscribe-btn" onclick="startUnlockProcess()" data-i18n="lockBtn">
+                        🔴 اضغط للاشتراك وفتح الروابط
+                    </a>
+                </div>
+
+                <!-- Main Downloads Content Wrapper -->
+                <div id="downloads-content-wrapper" class="space-y-5 filter blur-md select-none pointer-events-none transition-all duration-500">
+                    <!-- Google Drive -->
+                    <div class="p-4 bg-slate-950/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300 group hover:shadow-[0_0_15px_rgba(6,182,212,0.05)]">
+                        <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row w-full md:w-auto">
+                            <div class="w-14 h-14 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-brands fa-google-drive text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-base flex items-center gap-2 justify-center md:justify-start">
+                                    <span data-i18n="gdriveTitle">جوجل درايف</span>
+                                    <span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-semibold" data-i18n="recommendBadge">موصى به</span>
+                                </h3>
+                                <p class="text-slate-400 text-xs mt-1" data-i18n="gdriveDesc">التحميل بأقصى سرعة اتصال متاحة لديك دون حدود.</p>
+                            </div>
+                        </div>
+                        <a id="btn-gdrive" href="#" target="_blank" class="w-full md:w-auto px-6 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <span data-i18n="btnGdriveText">تحميل سريع عبر قوقل درايف</span>
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </a>
+                    </div>
+
+                    <!-- OneDrive -->
+                    <div class="p-4 bg-slate-950/80 border border-slate-800 hover:border-sky-500/40 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300 group hover:shadow-[0_0_15px_rgba(14,165,233,0.05)]">
+                        <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row w-full md:w-auto">
+                            <div class="w-14 h-14 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-cloud text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-base flex items-center gap-2 justify-center md:justify-start">
+                                    <span data-i18n="onedriveTitle">ون درايف</span>
+                                </h3>
+                                <p class="text-slate-400 text-xs mt-1" data-i18n="onedriveDesc">تحميل مباشر وسريع وآمن عبر خوادم مايكروسوفت ون درايف.</p>
+                            </div>
+                        </div>
+                        <a id="btn-onedrive" href="#" target="_blank" class="w-full md:w-auto px-6 py-3.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <span data-i18n="btnOnedriveText">تحميل سريع عبر ون درايف</span>
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                        </a>
+                    </div>
+
+                    <!-- MediaFire -->
+                    <div class="p-4 bg-slate-950/80 border border-slate-800 hover:border-blue-500/40 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300 group hover:shadow-[0_0_15px_rgba(59,130,246,0.05)]">
+                        <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row w-full md:w-auto">
+                            <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-fire text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-base" data-i18n="mediafireTitle">ميديا فاير</h3>
+                                <p class="text-slate-400 text-xs mt-1" data-i18n="mediafireDesc">تحميل سريع بضغطة واحدة ومباشر بدون نوافذ منبثقة مزعجة.</p>
+                            </div>
+                        </div>
+                        <a id="btn-mediafire" href="#" target="_blank" class="w-full md:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <span data-i18n="btnMediafireText">تحميل مباشر عبر ميديا فاير</span>
+                            <i class="fa-solid fa-download"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mega.nz -->
+                    <div class="p-4 bg-slate-950/80 border border-slate-800 hover:border-red-500/40 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300 group hover:shadow-[0_0_15px_rgba(239,68,68,0.05)]">
+                        <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row w-full md:w-auto">
+                            <div class="w-14 h-14 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-box-open text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-base" data-i18n="megaTitle">سيرفر ميجا</h3>
+                                <p class="text-slate-400 text-xs mt-1" data-i18n="megaDesc">مرفوع برابط مباشر وسريع ومحمي بتشفير قوي.</p>
+                            </div>
+                        </div>
+                        <a id="btn-mega" href="#" target="_blank" class="w-full md:w-auto px-6 py-3.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <span data-i18n="btnMegaText">تحميل عبر سيرفر ميجا</span>
+                            <i class="fa-solid fa-lock-open"></i>
+                        </a>
+                    </div>
+
+                    <!-- Backup Server Container -->
+                    <div class="p-5 bg-slate-950/80 border border-slate-800 hover:border-purple-500/40 rounded-2xl flex flex-col items-stretch gap-4 transition-all duration-300 group hover:shadow-[0_0_15px_rgba(168,85,247,0.05)]">
+                        <div class="flex items-center gap-4 text-center md:text-start flex-col md:flex-row w-full">
+                            <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 mx-auto md:mx-0">
+                                <i class="fa-solid fa-server text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-white font-bold text-base" data-i18n="backupTitle">سيرفرات احتياطية بديلة</h3>
+                                <p class="text-slate-400 text-xs mt-1" data-i18n="backupDesc">إذا واجهتك مشكلة في السيرفرات السابقة أو قيد الصيانة.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Dynamic Backup Links Grid (Automatically wraps buttons nicely) -->
+                        <div id="backup-links-wrapper" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pt-2">
+                            <!-- Backup Buttons will be generated dynamically here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-to-install" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-purple-400 text-sm font-bold uppercase tracking-wider block mb-2" data-i18n="guideSub">SETUP GUIDE</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="guideTitle">طريقة التثبيت والتفعيل خطوة بخطوة</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-slate-900/10 border border-slate-800 rounded-3xl p-6 sm:p-10 relative">
+                <div class="absolute top-0 left-10 w-40 h-40 bg-purple-500/5 rounded-full blur-2xl"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                    <!-- Installation Steps -->
+                    <div class="space-y-6">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-list-check text-cyan-400"></i>
+                            <span data-i18n="guideTitle">طريقة التثبيت والتفعيل خطوة بخطوة</span>
+                        </h3>
+
+                        <!-- Step 1 -->
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-sm text-cyan-400">1</div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm" data-i18n="step1Title">استعداد ما قبل فك الضغط</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed mt-1" data-i18n="step1Desc">يُنصح بتعطيل برنامج الحماية (Windows Defender) مؤقتاً لتجنب تعارض كراك تفعيل الأدوات الجنائية وحذفها تلقائياً.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-sm text-cyan-400">2</div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm" data-i18n="step2Title">فك ضغط الملف</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed mt-1" data-i18n="step2Desc">استخرج ملف التنزيل باستخدام برنامج WinRAR أو 7-Zip مستعيناً بكلمة مرور فك الضغط (المذكورة بالأعلى).</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-sm text-cyan-400">3</div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm" data-i18n="step3Title">تثبيت البرنامج كمسؤول</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed mt-1" data-i18n="step3Desc">قم بتشغيل ملف التثبيت المسمى `Setup.exe` بامتيازات مسؤول (Run as Administrator) واتبع خطوات المعالج الاعتيادية.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 font-bold text-sm text-cyan-400">4</div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm" data-i18n="step4Title">نسخ الكراك والتشغيل المضمّن</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed mt-1" data-i18n="step4Desc">انقل ملفات التفعيل المتواجدة داخل مجلد `Crack` أو `Fix` إلى المسار الرئيسي لتثبيت البرنامج ووافق على الاستبدال.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Alert Checklist -->
+                    <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-800 h-fit self-center space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-yellow-500/10 text-yellow-500 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-base" data-i18n="alertTitle">ملاحظات أمنية واستخدام مهمة</h4>
+                        <ul class="space-y-3 text-xs text-slate-400 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                                <span data-i18n="alertItem1">البرنامج آمن بالكامل ومفحوص تماماً، ولكن الكراك يقرأه الانتي فيروس أحياناً كإنذار خاطئ (False Positive).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                                <span data-i18n="alertItem2">الملفات والتثبيتات مصممة للاستخدام في الأغراض التعليمية وفهم الأمن السيبراني والأدلة الجنائية فقط.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-regular fa-circle-check text-emerald-400 mt-1"></i>
+                                <span data-i18n="alertItem3">تأكد من فصل تحديثات البرنامج التلقائية بعد التثبيت لعدم خسارة كود التفعيل المستقر.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-950 py-8 relative z-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <p class="text-slate-500 text-xs" data-i18n="footerDisclaimer">
+                إخلاء مسؤولية: هذا المحتوى منشور لأهداف تعليمية ودراسية وتقنية بحتة. نحن لا نستضيف أي ملفات على سيرفراتنا الخاصة ونوفر روابط خارجية عامة فقط.
+            </p>
+            <p class="text-slate-400 text-sm">
+                &copy; <span id="current-year">2026</span> - <span data-i18n="footerCopyright">صفحة هبوط MOBILedit Forensic. كافة الحقوق محفوظة للمطورين الأصليين.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Password Protection Modal -->
+    <div id="password-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-all duration-300">
+        <div class="w-full max-w-md bg-slate-900 border border-purple-500/40 p-6 rounded-3xl shadow-2xl">
+            <div class="text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto border border-purple-500/20">
+                    <i class="fa-solid fa-lock-open text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white" data-i18n="passModalHeader">التحقق من الهوية - لوحة التحكم</h3>
+                <p class="text-xs text-slate-400" data-i18n="passModalDesc">أدخل كلمة المرور الخاصة بك لتنشيط لوحة التخصيص السرية للموقع.</p>
+            </div>
+            
+            <div class="mt-6 space-y-4">
+                <input type="password" id="admin-pass-input" placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-4 py-3 text-center tracking-widest focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none text-base">
+                <div class="flex gap-3 pt-2">
+                    <button onclick="checkAdminPassword()" class="flex-1 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl transition-all duration-300 text-sm">
+                        <span data-i18n="passModalVerify">تحقق وتفعيل</span>
+                    </button>
+                    <button onclick="closePasswordModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-300 text-sm">
+                        <span data-i18n="passModalCancel">إلغاء</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Customizer Trigger & Panel -->
+    <div id="customizer-panel" class="fixed bottom-6 left-6 z-50 transition-all duration-300 hidden">
+        <!-- Trigger Button -->
+        <button onclick="togglePanel()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 font-bold px-5 py-3.5 rounded-2xl shadow-xl hover:shadow-cyan-500/10 transition-transform duration-300 hover:scale-105">
+            <i class="fa-solid fa-gear animate-spin"></i>
+            <span data-i18n="customizerTitle">لوحة التحكم وتخصيص الروابط</span>
+        </button>
+
+        <!-- Main Panel Body -->
+        <div id="panel-body" class="hidden mt-4 w-96 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-white font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-cyan-400"></i>
+                    <span data-i18n="customizerHeader">أدخل روابط التحميل الحقيقية</span>
+                </h3>
+                <button onclick="togglePanel()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Customizer Fields Form -->
+            <div class="space-y-4 max-h-[45vh] overflow-y-auto pr-1">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-semibold" data-i18n="inpVersionLabel">رقم الإصدار المعروض</label>
+                    <input type="text" id="inp-version" value="v10.1.0.28" oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-semibold" data-i18n="inpSizeLabel">حجم الملف</label>
+                    <input type="text" id="inp-size" value="485 MB" oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1 font-semibold" data-i18n="inpPasswordLabel">كلمة مرور فك الضغط</label>
+                    <input type="text" id="inp-password" value="123" oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none">
+                </div>
+
+                <div class="border-t border-slate-800 pt-3">
+                    <label class="block text-xs text-red-500 mb-1 font-bold" data-i18n="inpYtLabel">رابط قناة Youtube (لفتح الروابط)</label>
+                    <input type="url" id="inp-yt-channel" placeholder="https://www.youtube.com/@..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-red-500 mb-1 font-bold">رابط فيديو Youtube (لفتح الباسوورد)</label>
+                    <input type="url" id="inp-yt-like-video" placeholder="https://www.youtube.com/watch?v=..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                </div>
+
+                <div class="border-t border-slate-800 pt-3">
+                    <label class="block text-xs text-cyan-400 mb-1 font-bold" data-i18n="inpGdriveLabel">رابط Google Drive</label>
+                    <input type="url" id="inp-gdrive" placeholder="https://drive.google.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-sky-400 mb-1 font-bold" data-i18n="inpOnedriveLabel">رابط OneDrive</label>
+                    <input type="url" id="inp-onedrive" placeholder="https://onedrive.live.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-blue-400 mb-1 font-bold" data-i18n="inpMediafireLabel">رابط MediaFire</label>
+                    <input type="url" id="inp-mediafire" placeholder="https://www.mediafire.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-red-400 mb-1 font-bold" data-i18n="inpMegaLabel">رابط Mega</label>
+                    <input type="url" id="inp-mega" placeholder="https://mega.nz/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                </div>
+
+                <div class="border-t border-slate-850 pt-3">
+                    <label class="block text-xs text-purple-400 mb-1 font-bold" data-i18n="inpBackupLabel">رابط السيرفر الاحتياطي العام</label>
+                    <input type="url" id="inp-backup" placeholder="https://your-server.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط Multiup.io</label>
+                    <input type="url" id="inp-multiup" placeholder="https://multiup.io/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط AnonFilesNew</label>
+                    <input type="url" id="inp-anonfilesnew" placeholder="https://anonfilesnew.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط VikingFile</label>
+                    <input type="url" id="inp-vikingfile" placeholder="https://vikingfile.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط Mega4upload</label>
+                    <input type="url" id="inp-mega4upload" placeholder="https://www.mega4upload.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط ForaFile</label>
+                    <input type="url" id="inp-forafile" placeholder="https://forafile.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط Up-4ever</label>
+                    <input type="url" id="inp-up4ever" placeholder="https://www.up-4ever.net/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-purple-300 mb-1 font-semibold">رابط UsersDrive</label>
+                    <input type="url" id="inp-usersdrive" placeholder="https://usersdrive.com/..." oninput="updatePageData()" class="w-full bg-slate-950 border border-slate-800 text-white rounded-xl px-3 py-2 text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Export Code Button -->
+            <div class="mt-5 pt-4 border-t border-slate-800">
+                <button onclick="exportCode()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i>
+                    <span data-i18n="exportBtnText">نسخ كود الصفحة النهائي المعُدّل</span>
+                </button>
+                <p class="text-[10px] text-slate-500 text-center mt-2 leading-relaxed" data-i18n="exportBtnDesc">
+                    اضغط لنسخ الكود بالكامل، ثم الصقه في ملف نصي واحفظه باسم <strong>index.html</strong> ليكون جاهزاً للرفع! (يتم إزالة لوحة التعديل تلقائياً).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/30 text-emerald-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold">تم نسخ الكود بنجاح!</span>
+    </div>
+
+    <script>
+        // Default page state (Will be overwritten by localstorage or compiled directly in static generation)
+        const state = {
+            lang: 'ar', // Set Arabic as Default language
+            version: 'v10.1.0.28',
+            size: '485 MB',
+            password: '123',
+            ytChannel: 'https://www.youtube.com/1bys?sub_confirmation=1',
+            ytLikeVideo: 'https://www.youtube.com/watch?v=i8AErNmEX2o',
+            gdrive: '#',
+            onedrive: '#',
+            mediafire: '#',
+            mega: '#',
+            backup: '#',
+            multiup: '#',
+            anonfilesnew: '#',
+            vikingfile: '#',
+            mega4upload: '#',
+            forafile: '#',
+            up4ever: '#',
+            usersdrive: '#'
+        };
+
+        // Static Admin Key for the site controls
+        const ADMIN_PASSWORD = "admin123";
+
+        // Dynamic Counter Logic with Persistent Local Storage and Live Upgrades
+        function initLiveCounter() {
+            const counterEl = document.getElementById('hero-downloads-stat');
+            if (!counterEl) return;
+
+            // Retrieve last stored downloads count or set a realistic starting baseline
+            let currentCount = localStorage.getItem('mobiledit_fake_downloads');
+            if (!currentCount) {
+                currentCount = 4850;
+            } else {
+                currentCount = parseInt(currentCount, 10);
+                // Increment by a small random value (1 to 3) on page load/refresh to simulate ongoing traffic
+                currentCount += Math.floor(Math.random() * 3) + 1;
+            }
+            localStorage.setItem('mobiledit_fake_downloads', currentCount);
+
+            // Animate counting up from baseline (currentCount - 100) to currentCount
+            let startCount = currentCount - 100;
+            const duration = 1600; // Animation duration in milliseconds
+            const startTime = performance.now();
+
+            function updateCounter(timestamp) {
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quad formula for smooth decelerating animation
+                const easeProgress = progress * (2 - progress);
+                const countNow = Math.floor(startCount + (currentCount - startCount) * easeProgress);
+                
+                counterEl.innerText = '+' + countNow.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counterEl.innerText = '+' + currentCount.toLocaleString();
+                }
+            }
+            requestAnimationFrame(updateCounter);
+
+            // Periodically add 1 download every 8 to 15 seconds to simulate active downloads
+            function triggerRandomIncrement() {
+                const nextDelay = (Math.random() * 7000) + 8000; // Random interval between 8s and 15s
+                setTimeout(() => {
+                    currentCount += 1;
+                    localStorage.setItem('mobiledit_fake_downloads', currentCount);
+                    
+                    // Highlight effect: Flash to cyan then return to white smoothly
+                    counterEl.classList.add('text-cyan-400', 'transition-colors', 'duration-500');
+                    counterEl.innerText = '+' + currentCount.toLocaleString();
+                    
+                    setTimeout(() => {
+                        counterEl.classList.remove('text-cyan-400');
+                    }, 1500);
+
+                    triggerRandomIncrement();
+                }, nextDelay);
+            }
+            triggerRandomIncrement();
+        }
+
+        // Multi-language Translation Dictionary
+        const i18n = {
+            ar: {
+                title: "تحميل MOBILedit Forensic Ultra - أحدث إصدار",
+                badgeSafe: "آمن ومفحوص 100%",
+                badgeDownload: "تنزيل برابط مباشر وموثوق",
+                heroTitle: 'تحميل برنامج <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent text-glow">MOBILedit Forensic Ultra</span>',
+                heroDesc: "الأداة الأقوى والأكثر ثقة عالمياً في مجال التحقيق الجنائي الرقمي، وفحص الهواتف الذكية، واستخراج كامل البيانات والنسخ الاحتياطية وتجاوز أنظمة القفل وحماية الأجهزة بنجاح.",
+                btnGoDownloads: "الانتقال لروابط التحميل",
+                btnHowInstall: "دليل التثبيت والـتفعيل",
+                statDownloads: "إجمالي التحميلات",
+                statUpdate: "آخر تحديث مستقر",
+                statActivated: "نسخة كاملة ومفعّلة",
+                extractionTitle: "SECURE EXTRACTION",
+                extractionStatus: "STATUS: READY TO EXTRACT",
+                extractionEngine: "محرك الاستخراج الرقمي",
+                sectionSpecsTitle: "تفاصيل الملف ومتطلبات التشغيل",
+                specsFileInfo: "بيانات ملف التحميل المرفق",
+                specsVersion: "إصدار البرنامج الحالي",
+                specsSize: "حجم الملف المضغوط",
+                specsArch: "نواة التشغيل المدعومة",
+                specsPass: "كلمة مرور فك الضغط",
+                specsSysReq: "متطلبات النظام لتشغيل مستقر",
+                reqOsTitle: "نظام التشغيل المدعوم",
+                reqOsDesc: "ويندوز 10 / ويندوز 11 (64 بت فقط) بآخر التحديثات.",
+                reqCpuTitle: "المعالج المطلوب (CPU)",
+                reqCpuDesc: "Intel Core i3 أو أعلى / AMD Ryzen 3 أو ما يعادله على الأقل.",
+                reqRamTitle: "الذاكرة العشوائية (RAM)",
+                reqRamDesc: "8 جيجابايت كحد أدنى (يفضل 16 جيجابايت لضمان سرعة الفحص).",
+                downloadsSub: "DOWNLOAD CENTER",
+                downloadsTitle: "روابط وسيرفرات التحميل المتعددة",
+                downloadsDesc: "اختر السيرفر المناسب لك للتحميل بأعلى سرعة مدعومة. جميع الروابط يتم تحديثها ومراجعتها بانتظام لضمان الاستمرارية والأمان.",
+                btnGdriveText: "تحميل سريع عبر قوقل درايف",
+                btnOnedriveText: "تحميل سريع عبر ون درايف",
+                btnMediafireText: "تحميل مباشر عبر ميديا فاير",
+                btnMegaText: "تحميل عبر سيرفر ميجا",
+                btnBackupText: "تحميل من سيرفر احتياطي",
+                gdriveTitle: "جوجل درايف",
+                gdriveDesc: "التحميل بأقصى سرعة اتصال متاحة لديك دون حدود.",
+                onedriveTitle: "ون درايف",
+                onedriveDesc: "تحميل مباشر وسريع وآمن عبر خوادم مايكروسوفت ون درايف.",
+                mediafireTitle: "ميديا فاير",
+                mediafireDesc: "تحميل سريع بضغطة واحدة ومباشر بدون نوافذ منبثقة مزعجة.",
+                megaTitle: "سيرفر ميجا",
+                megaDesc: "مرفوع برابط مباشر وسريع ومحمي بتشفير قوي.",
+                backupTitle: "سيرفرات احتياطية بديلة",
+                backupDesc: "إذا واجهتك مشكلة في السيرفرات السابقة أو قيد الصيانة.",
+                guideSub: "SETUP GUIDE",
+                guideTitle: "طريقة التثبيت والتفعيل خطوة بخطوة",
+                step1Title: "استعداد ما قبل فك الضغط",
+                step1Desc: "يُنصح بتعطيل برنامج الحماية (Windows Defender) مؤقتاً لتجنب تعارض كراك تفعيل الأدوات الجنائية وحذفها تلقائياً.",
+                step2Title: "فك ضغط الملف",
+                step2Desc: "استخرج ملف التنزيل باستخدام برنامج WinRAR أو 7-Zip مستعيناً بكلمة مرور فك الضغط (المذكورة بالأعلى).",
+                step3Title: "تثبيت البرنامج كمسؤول",
+                step3Desc: "قم بتشغيل ملف التثبيت المسمى `Setup.exe` بامتيازات مسؤول (Run as Administrator) واتبع خطوات المعالج الاعتيادية.",
+                step4Title: "نسخ الكراك والتشغيل المضمّن",
+                step4Desc: "انقل ملفات التفعيل المتواجدة داخل مجلد `Crack` أو `Fix` إلى المسار الرئيسي لتثبيت البرنامج ووافق على الاستبدال.",
+                alertTitle: "ملاحظات أمنية واستخدام مهمة",
+                alertItem1: "البرنامج آمن بالكامل ومفحوص تماماً، ولكن الكراك يقرأه الانتي فيروس أحياناً كإنذار خاطئ (False Positive).",
+                alertItem2: "الملفات والتثبيتات مصممة للاستخدام في الأغراض التعليمية وفهم الأمن السيبراني والأدلة الجنائية فقط.",
+                alertItem3: "تأكد من فصل تحديثات البرنامج التلقائية بعد التثبيت لعدم خسارة كود التفعيل المستقر.",
+                footerDisclaimer: "إخلاء مسؤولية: هذا المحتوى منشور لأهداف تعليمية ودراسية وتقنية بحتة. نحن لا نستضيف أي ملفات على سيرفراتنا الخاصة ونوفر روابط خارجية عامة فقط.",
+                footerCopyright: "صفحة هبوط MOBILedit Forensic. كافة الحقوق محفوظة للمطورين الأصليين.",
+                langBtn: "English",
+                recommendBadge: "موصى به",
+                customizerTitle: "لوحة التحكم وتخصيص الروابط",
+                customizerHeader: "أدخل روابط التحميل الحقيقية",
+                inpVersionLabel: "رقم الإصدار المعروض",
+                inpSizeLabel: "حجم الملف",
+                inpPasswordLabel: "كلمة مرور فك الضغط",
+                inpYtLabel: "رابط قناة Youtube (لفتح الروابط)",
+                inpGdriveLabel: "رابط Google Drive",
+                inpOnedriveLabel: "رابط OneDrive",
+                inpMediafireLabel: "رابط MediaFire",
+                inpMegaLabel: "رابط Mega",
+                inpBackupLabel: "رابط السيرفر الاحتياطي العام",
+                exportBtnText: "نسخ كود الصفحة النهائي المعُدّل",
+                exportBtnDesc: "اضغط لنسخ الكود بالكامل، ثم الصقه في ملف نصي واحفظه باسم index.html ليكون جاهزاً للرفع! (يتم إزالة لوحة التعديل تلقائياً).",
+                toastSuccess: "تم نسخ الكود النهائي بنجاح ومجهز بروابطك الخاصة!",
+                toastError: "حدث خطأ أثناء نسخ الكود تلقائياً. يرجى تكرار المحاولة.",
+                passModalHeader: "التحقق من الهوية - لوحة التحكم",
+                passModalDesc: "أدخل كلمة المرور الخاصة بك لتنشيط لوحة التخصيص السرية للموقع.",
+                passModalVerify: "تحقق وتفعيل",
+                passModalCancel: "إلغاء",
+                toastPassSuccess: "تم تنشيط لوحة التحكم بنجاح! يمكنك إدارتها الآن.",
+                toastPassError: "كلمة المرور خاطئة! يرجى التحقق وإعادة المحاولة.",
+                lockHeader: "🔒 الروابط مغلقة!",
+                lockDesc: "يجب عليك الاشتراك في قناتنا على اليوتيوب أولاً للوصول إلى سيرفرات التحميل الحصرية والمباشرة.",
+                lockBtn: "🔴 اضغط للاشتراك وفتح الروابط",
+                lockChecking: "جاري التحقق من الاشتراك... {time}ث",
+                lockBtnText: "🔴 اضغط لايك وفتح كلمة المرور",
+                lockPassChecking: "جاري التحقق... {time}ث"
+            },
+            en: {
+                title: "Download MOBILedit Forensic Ultra - Latest Version",
+                badgeSafe: "100% Safe & Scanned",
+                badgeDownload: "Direct & Reliable Download",
+                heroTitle: 'Download <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent text-glow">MOBILedit Forensic Ultra</span>',
+                heroDesc: "The world's most powerful and trusted tool for digital forensic investigation, smartphone analysis, full data & backup extraction, and successfully bypassing device security locks.",
+                btnGoDownloads: "Go to Downloads",
+                btnHowInstall: "Installation & Activation Guide",
+                statDownloads: "Total Downloads",
+                statUpdate: "Latest Stable Update",
+                statActivated: "Full & Activated Version",
+                extractionTitle: "SECURE EXTRACTION",
+                extractionStatus: "STATUS: READY TO EXTRACT",
+                extractionEngine: "Digital Extraction Engine",
+                sectionSpecsTitle: "File Details & System Requirements",
+                specsFileInfo: "Attached File Information",
+                specsVersion: "Current Software Version",
+                specsSize: "Compressed File Size",
+                specsArch: "Supported Architecture",
+                specsPass: "Extraction Password",
+                specsSysReq: "System Requirements for Stability",
+                reqOsTitle: "Supported OS",
+                reqOsDesc: "Windows 10 / Windows 11 (64-bit only) with latest updates.",
+                reqCpuTitle: "Required Processor (CPU)",
+                reqCpuDesc: "Intel Core i3 or higher / AMD Ryzen 3 or equivalent at least.",
+                reqRamTitle: "System Memory (RAM)",
+                reqRamDesc: "8 GB minimum (16 GB recommended for faster scanning).",
+                downloadsSub: "DOWNLOAD CENTER",
+                downloadsTitle: "Multiple Download Servers",
+                downloadsDesc: "Choose the appropriate server for your connection to download at maximum speed. All links are regularly updated and verified for security.",
+                btnGdriveText: "Fast Download via Google Drive",
+                btnOnedriveText: "Fast Download via OneDrive",
+                btnMediafireText: "Direct Download via MediaFire",
+                btnMegaText: "Download via Mega Server",
+                btnBackupText: "Download from Backup",
+                gdriveTitle: "Google Drive",
+                gdriveDesc: "Download at maximum connection speed without any limits.",
+                onedriveTitle: "OneDrive",
+                onedriveDesc: "Direct, fast, and secure download via Microsoft OneDrive.",
+                mediafireTitle: "MediaFire",
+                mediafireDesc: "Fast one-click direct download with no annoying pop-up ads.",
+                megaTitle: "Mega Server",
+                megaDesc: "Uploaded on a direct, fast, and heavily encrypted secure link.",
+                backupTitle: "Alternative Backup Servers",
+                backupDesc: "In case you encounter issues with previous servers or if they are under maintenance.",
+                guideSub: "SETUP GUIDE",
+                guideTitle: "Step-by-Step Installation & Activation",
+                step1Title: "Pre-extraction Preparation",
+                step1Desc: "It is recommended to temporarily disable Windows Defender to prevent it from auto-deleting forensic tool crack files as false positives.",
+                step2Title: "Extract the File",
+                step2Desc: "Extract the downloaded file using WinRAR or 7-Zip with the decompression password provided above.",
+                step3Title: "Install as Administrator",
+                step3Desc: "Run the setup file named `Setup.exe` with Administrator privileges and follow the normal wizard steps.",
+                step4Title: "Copy Crack & Run",
+                step4Desc: "Copy the activation files located inside the `Crack` or `Fix` folder to the main software installation directory and confirm replacement.",
+                alertTitle: "Important Security & Usage Notes",
+                alertItem1: "The software is completely clean and scanned, but antivirus programs sometimes flag cracks as false positives.",
+                alertItem2: "These files and installations are designed solely for educational, cyber security research, and digital forensics purposes.",
+                alertItem3: "Make sure to disable automatic software updates after installation to avoid losing the stable activation.",
+                footerDisclaimer: "Disclaimer: This content is published strictly for educational and technical research purposes. We do not host files on our servers and only provide public external links.",
+                footerCopyright: "MOBILedit Forensic Landing Page. All rights reserved to original developers.",
+                langBtn: "العربية",
+                recommendBadge: "Recommended",
+                customizerTitle: "Control Panel & Link Customizer",
+                customizerHeader: "Enter Real Download Links",
+                inpVersionLabel: "Displayed Version Number",
+                inpSizeLabel: "File Size",
+                inpPasswordLabel: "Extraction Password",
+                inpYtLabel: "YouTube Channel Link (to unlock)",
+                inpGdriveLabel: "Google Drive Link",
+                inpOnedriveLabel: "OneDrive Link",
+                inpMediafireLabel: "MediaFire Link",
+                inpMegaLabel: "Mega Link",
+                inpBackupLabel: "General Backup Server Link",
+                exportBtnText: "Copy Modified Final Page Code",
+                exportBtnDesc: "Click to copy the full code, then paste it in a text file and save as index.html to be ready for upload! (The customizer panel is automatically removed).",
+                toastSuccess: "Final code copied successfully with your custom links!",
+                toastError: "An error occurred while copying the code. Please try again.",
+                passModalHeader: "Access Authentication - Settings",
+                passModalDesc: "Enter your password to activate the secret customizer panel on this site.",
+                passModalVerify: "Verify & Unlock",
+                passModalCancel: "Cancel",
+                toastPassSuccess: "Control Panel activated! You can now manage configurations.",
+                toastPassError: "Incorrect Password! Please verify and try again.",
+                lockHeader: "🔒 Links Locked!",
+                lockDesc: "You must subscribe to our channel to access the mirrors.",
+                lockBtn: "🔴 Click to Subscribe & Unlock",
+                lockChecking: "Verifying subscription... {time}s",
+                lockBtnText: "🔴 Click to Like & Unlock Password",
+                lockPassChecking: "Verifying... {time}s"
+            }
+        };
+
+        // Open/Close settings panel
+        function togglePanel() {
+            const body = document.getElementById('panel-body');
+            body.classList.toggle('hidden');
+        }
+
+        // Toggle page language
+        function toggleLanguage() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            applyLanguage();
+        }
+
+        // Apply selected language to the DOM elements
+        function applyLanguage() {
+            const currentLang = state.lang;
+            const dict = i18n[currentLang];
+
+            // Set HTML attributes
+            document.documentElement.setAttribute('lang', currentLang);
+            document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            // Update language toggle button text
+            document.getElementById('lang-btn-text').innerText = dict.langBtn;
+
+            // Translate all elements tagged with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (dict[key]) {
+                    element.innerHTML = dict[key];
+                }
+            });
+
+            // Update dynamic input placeholders
+            updatePageData();
+        }
+
+        // Handle YouTube subscription click & unlocking links with a 10s countdown (Injected Flow)
+        let isCountingDown = false;
+        function startUnlockProcess() {
+            if (isCountingDown) return; // Prevent multiple countdown triggers
+
+            isCountingDown = true;
+            let timeLeft = 10;
+            const btn = document.getElementById('subscribe-btn');
+
+            // Styling change to denote loading state
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            btn.style.pointerEvents = 'none';
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    const textTemplate = i18n[state.lang].lockChecking;
+                    btn.innerText = textTemplate.replace('{time}', timeLeft);
+                } else {
+                    clearInterval(interval);
+                    
+                    // Mark unlocked in sessionStorage so it doesn't lock again during session
+                    sessionStorage.setItem('mobiledit_links_unlocked', 'true');
+                    
+                    // Execute the unlock transition
+                    unlockLinks(false);
+
+                    // Reset button state
+                    isCountingDown = false;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                    btn.style.pointerEvents = 'auto';
+                    btn.innerText = i18n[state.lang].lockBtn || '🔴 اضغط للاشتراك وفتح الروابط';
+                }
+            }, 1000);
+
+            // Set initial state of button
+            const textTemplate = i18n[state.lang].lockChecking;
+            btn.innerText = textTemplate.replace('{time}', timeLeft);
+        }
+
+        // Unlocks the links visual layout
+        function unlockLinks(immediate) {
+            const overlay = document.getElementById('lock-gate');
+            const wrapper = document.getElementById('downloads-content-wrapper');
+            
+            if (immediate) {
+                if (overlay) overlay.style.display = 'none';
+                if (wrapper) wrapper.classList.remove('blur-md', 'select-none', 'pointer-events-none');
+            } else {
+                if (overlay) {
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                    }, 500);
+                }
+                if (wrapper) {
+                    wrapper.classList.remove('blur-md', 'select-none', 'pointer-events-none');
+                }
+            }
+        }
+
+        // Handle YouTube video like click & unlocking Password with a 10s countdown
+        let isPassCountingDown = false;
+        function likeAndUnlockPassword() {
+            if (isPassCountingDown) return; // Prevent multiple countdown triggers
+
+            // Open user's youtube video in new tab
+            window.open(state.ytLikeVideo, '_blank');
+
+            isPassCountingDown = true;
+            let timeLeft = 10;
+            const btn = document.getElementById('btn-unlock-password');
+            const btnSpan = btn.querySelector('span');
+            const btnIcon = btn.querySelector('i');
+
+            // Change button style and icon to a loading spinner
+            if (btnIcon) {
+                btnIcon.className = 'fa-solid fa-spinner animate-spin text-sm';
+            }
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            const interval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    const textTemplate = i18n[state.lang].lockPassChecking;
+                    btnSpan.innerText = textTemplate.replace('{time}', timeLeft);
+                } else {
+                    clearInterval(interval);
+                    
+                    // Mark unlocked in sessionStorage so it doesn't lock again during session
+                    sessionStorage.setItem('mobiledit_password_unlocked', 'true');
+                    
+                    // Execute the unlock transition
+                    unlockPassword(false);
+
+                    // Reset button state
+                    isPassCountingDown = false;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                    if (btnIcon) btnIcon.className = 'fa-brands fa-youtube text-sm';
+                    btnSpan.innerText = i18n[state.lang].lockBtnText;
+                }
+            }, 1000);
+
+            // Set initial state of button
+            const textTemplate = i18n[state.lang].lockPassChecking;
+            btnSpan.innerText = textTemplate.replace('{time}', timeLeft);
+        }
+
+        // Unlocks the Password container element
+        function unlockPassword(immediate) {
+            const btn = document.getElementById('btn-unlock-password');
+            const passwordEl = document.getElementById('unlocked-password-el');
+            
+            if (immediate) {
+                if (btn) btn.style.display = 'none';
+                if (passwordEl) passwordEl.classList.remove('hidden');
+            } else {
+                if (btn) {
+                    btn.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        btn.style.display = 'none';
+                        if (passwordEl) passwordEl.classList.remove('hidden');
+                    }, 500);
+                }
+            }
+        }
+
+        // Load initial state from LocalStorage if available
+        function loadSavedState() {
+            const stored = localStorage.getItem('mobiledit_site_config');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    Object.assign(state, parsed);
+                    
+                    // Fallbacks for new fields to prevent undefined errors
+                    state.ytChannel = state.ytChannel || 'https://www.youtube.com/1bys?sub_confirmation=1';
+                    state.ytLikeVideo = state.ytLikeVideo || 'https://www.youtube.com/watch?v=i8AErNmEX2o';
+                    state.onedrive = state.onedrive || '#';
+                    state.multiup = state.multiup || '#';
+                    state.anonfilesnew = state.anonfilesnew || '#';
+                    state.vikingfile = state.vikingfile || '#';
+                    state.mega4upload = state.mega4upload || '#';
+                    state.forafile = state.forafile || '#';
+                    state.up4ever = state.up4ever || '#';
+                    state.usersdrive = state.usersdrive || '#';
+
+                    // Sync values with Customizer Input fields
+                    document.getElementById('inp-version').value = state.version;
+                    document.getElementById('inp-size').value = state.size;
+                    document.getElementById('inp-password').value = state.password;
+                    document.getElementById('inp-yt-channel').value = state.ytChannel;
+                    document.getElementById('inp-yt-like-video').value = state.ytLikeVideo;
+                    document.getElementById('inp-gdrive').value = state.gdrive === '#' ? '' : state.gdrive;
+                    document.getElementById('inp-onedrive').value = state.onedrive === '#' ? '' : state.onedrive;
+                    document.getElementById('inp-mediafire').value = state.mediafire === '#' ? '' : state.mediafire;
+                    document.getElementById('inp-mega').value = state.mega === '#' ? '' : state.mega;
+                    document.getElementById('inp-backup').value = state.backup === '#' ? '' : state.backup;
+                    document.getElementById('inp-multiup').value = state.multiup === '#' ? '' : state.multiup;
+                    document.getElementById('inp-anonfilesnew').value = state.anonfilesnew === '#' ? '' : state.anonfilesnew;
+                    document.getElementById('inp-vikingfile').value = state.vikingfile === '#' ? '' : state.vikingfile;
+                    document.getElementById('inp-mega4upload').value = state.mega4upload === '#' ? '' : state.mega4upload;
+                    document.getElementById('inp-forafile').value = state.forafile === '#' ? '' : state.forafile;
+                    document.getElementById('inp-up4ever').value = state.up4ever === '#' ? '' : state.up4ever;
+                    document.getElementById('inp-usersdrive').value = state.usersdrive === '#' ? '' : state.usersdrive;
+                } catch(e) {
+                    console.error("Failed to parse stored configurations", e);
+                }
+            }
+        }
+
+        // Live update UI elements based on form input values
+        function updatePageData() {
+            // Read values
+            state.version = document.getElementById('inp-version').value || 'v10.1.0.28';
+            state.size = document.getElementById('inp-size').value || '485 MB';
+            state.password = document.getElementById('inp-password').value || '123';
+            state.ytChannel = document.getElementById('inp-yt-channel').value || 'https://www.youtube.com/1bys?sub_confirmation=1';
+            state.ytLikeVideo = document.getElementById('inp-yt-like-video').value || 'https://www.youtube.com/watch?v=i8AErNmEX2o';
+            state.gdrive = document.getElementById('inp-gdrive').value || '#';
+            state.onedrive = document.getElementById('inp-onedrive').value || '#';
+            state.mediafire = document.getElementById('inp-mediafire').value || '#';
+            state.mega = document.getElementById('inp-mega').value || '#';
+            state.backup = document.getElementById('inp-backup').value || '#';
+            state.multiup = document.getElementById('inp-multiup').value || '#';
+            state.anonfilesnew = document.getElementById('inp-anonfilesnew').value || '#';
+            state.vikingfile = document.getElementById('inp-vikingfile').value || '#';
+            state.mega4upload = document.getElementById('inp-mega4upload').value || '#';
+            state.forafile = document.getElementById('inp-forafile').value || '#';
+            state.up4ever = document.getElementById('inp-up4ever').value || '#';
+            state.usersdrive = document.getElementById('inp-usersdrive').value || '#';
+
+            // Set main UI contents
+            const versionParts = state.version.split('.');
+            const shortVersion = versionParts.length >= 2 ? (versionParts[0] + '.' + versionParts[1]) : state.version;
+            
+            document.getElementById('hero-version-stat').innerText = shortVersion;
+            document.getElementById('table-version').innerText = state.version;
+            document.getElementById('table-size').innerText = state.size;
+            document.getElementById('table-password').innerText = state.password;
+
+            // Set Anchor attributes for standard components
+            document.getElementById('btn-gdrive').setAttribute('href', state.gdrive);
+            document.getElementById('btn-onedrive').setAttribute('href', state.onedrive);
+            document.getElementById('btn-mediafire').setAttribute('href', state.mediafire);
+            document.getElementById('btn-mega').setAttribute('href', state.mega);
+
+            // Sync the subscriber anchor link with current ytChannel configuration safely
+            const subscribeBtn = document.getElementById('subscribe-btn');
+            if (subscribeBtn && state.ytChannel && state.ytChannel !== '#') {
+                subscribeBtn.setAttribute('href', state.ytChannel);
+            }
+
+            // Rebuild the Backup Server buttons wrapper dynamically
+            const wrapper = document.getElementById('backup-links-wrapper');
+            if (wrapper) {
+                wrapper.innerHTML = ''; // Clear previous buttons
+
+                // Configuration array of potential backup links to render
+                const backupConfigs = [
+                    { id: 'btn-backup', href: state.backup, name: state.lang === 'ar' ? 'احتياطي عام' : 'General Backup', icon: 'fa-solid fa-life-ring', colorClass: 'bg-purple-600 hover:bg-purple-500 text-white' },
+                    { id: 'btn-multiup', href: state.multiup, name: 'MultiUp', icon: 'fa-solid fa-cloud-arrow-up', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-anonfilesnew', href: state.anonfilesnew, name: 'AnonFiles New', icon: 'fa-solid fa-user-secret', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-vikingfile', href: state.vikingfile, name: 'VikingFile', icon: 'fa-solid fa-shield-halved', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-mega4upload', href: state.mega4upload, name: 'Mega4Upload', icon: 'fa-solid fa-arrow-up-from-bracket', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-forafile', href: state.forafile, name: 'ForaFile', icon: 'fa-solid fa-folder-open', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-up4ever', href: state.up4ever, name: 'Up-4ever', icon: 'fa-solid fa-star', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' },
+                    { id: 'btn-usersdrive', href: state.usersdrive, name: 'UsersDrive', icon: 'fa-solid fa-hard-drive', colorClass: 'bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-slate-800' }
+                ];
+
+                let renderedAny = false;
+
+                backupConfigs.forEach(cfg => {
+                    // Check if the link has been configured (not default '#' or empty)
+                    if (cfg.href && cfg.href !== '#') {
+                        const btn = document.createElement('a');
+                        btn.id = cfg.id;
+                        btn.href = cfg.href;
+                        btn.target = '_blank';
+                        btn.className = `w-full px-4 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${cfg.colorClass}`;
+                        
+                        const btnText = document.createElement('span');
+                        btnText.innerText = cfg.name;
+                        btn.appendChild(btnText);
+
+                        const icon = document.createElement('i');
+                        icon.className = cfg.icon;
+                        btn.appendChild(icon);
+                        
+                        wrapper.appendChild(btn);
+                        renderedAny = true;
+                    }
+                });
+
+                // Fallback if absolutely no backup links are entered (show General Backup as placeholder)
+                if (!renderedAny) {
+                    const btn = document.createElement('a');
+                    btn.id = 'btn-backup';
+                    btn.href = '#';
+                    btn.className = 'w-full px-6 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 col-span-full md:w-auto mx-auto';
+                    
+                    const btnText = document.createElement('span');
+                    btnText.setAttribute('data-i18n', 'btnBackupText');
+                    btnText.innerText = i18n[state.lang].btnBackupText;
+                    btn.appendChild(btnText);
+
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-solid fa-life-ring';
+                    btn.appendChild(icon);
+
+                    wrapper.appendChild(btn);
+                }
+            }
+
+            // Persist locally for the administrator's comfort
+            localStorage.setItem('mobiledit_site_config', JSON.stringify(state));
+        }
+
+        // Handle Security/Admin login Modal
+        function showPasswordModal() {
+            document.getElementById('password-modal').classList.remove('hidden');
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-pass-input').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        function checkAdminPassword() {
+            const entered = document.getElementById('admin-pass-input').value;
+            const dict = i18n[state.lang];
+            
+            if (entered === ADMIN_PASSWORD) {
+                // Correct Password: Unlock the Control Panel Panel & Trigger Button
+                document.getElementById('customizer-panel').classList.remove('hidden');
+                closePasswordModal();
+                showToast(dict.toastPassSuccess);
+                
+                // Keep unlocked status during browser session
+                sessionStorage.setItem('mobiledit_admin_authenticated', 'true');
+            } else {
+                showToast(dict.toastPassError);
+            }
+        }
+
+        // Listen for Global Hotkey (Ctrl + Alt + A) to open Panel
+        window.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                showPasswordModal();
+            }
+        });
+
+        // Trigger verify action on "Enter" key inside input
+        document.getElementById('admin-pass-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAdminPassword();
+            }
+        });
+
+        // Show elegant custom toast message
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function exportCode() {
+            // Temporarily set correct current year on UI element
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            
+            // Get the source markup of the page
+            let sourceHtml = document.documentElement.outerHTML;
+
+            // Generate parsed HTML document to securely manipulate before download/copy
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(sourceHtml, 'text/html');
+
+            // Hide customizer-panel by default in the exported HTML so it is hidden on load
+            const panel = doc.getElementById('customizer-panel');
+            if (panel) {
+                panel.classList.add('hidden');
+                // Ensure sub-panel is closed
+                const panelBody = doc.getElementById('panel-body');
+                if (panelBody) panelBody.classList.add('hidden');
+            }
+
+            // Sync the defaults directly in state object within script tag
+            const scripts = doc.querySelectorAll('script');
+            scripts.forEach(script => {
+                if (script.textContent.includes('const state = {')) {
+                    // Re-compile state definition based on current modified settings
+                    const formattedState = `const state = {
+            lang: '${state.lang}',
+            version: '${state.version}',
+            size: '${state.size}',
+            password: '${state.password}',
+            ytChannel: '${state.ytChannel}',
+            ytLikeVideo: '${state.ytLikeVideo}',
+            gdrive: '${state.gdrive}',
+            onedrive: '${state.onedrive}',
+            mediafire: '${state.mediafire}',
+            mega: '${state.mega}',
+            backup: '${state.backup}',
+            multiup: '${state.multiup}',
+            anonfilesnew: '${state.anonfilesnew}',
+            vikingfile: '${state.vikingfile}',
+            mega4upload: '${state.mega4upload}',
+            forafile: '${state.forafile}',
+            up4ever: '${state.up4ever}',
+            usersdrive: '${state.usersdrive}'
+        };`;
+                    script.textContent = script.textContent.replace(/const state = \{[\s\S]*?\};/, formattedState);
+                }
+            });
+
+            // Set physical default anchors directly into exported structure for fallback robustness
+            const gdriveLink = doc.getElementById('btn-gdrive');
+            const onedriveLink = doc.getElementById('btn-onedrive');
+            const mediafireLink = doc.getElementById('btn-mediafire');
+            const megaLink = doc.getElementById('btn-mega');
+            const subscribeBtn = doc.getElementById('subscribe-btn');
+            
+            // Also update any backup anchors that exist physically in the exported snapshot
+            const backupLink = doc.getElementById('btn-backup');
+            const multiupLink = doc.getElementById('btn-multiup');
+            const anonfilesLink = doc.getElementById('btn-anonfilesnew');
+            const vikingLink = doc.getElementById('btn-vikingfile');
+            const mega4Link = doc.getElementById('btn-mega4upload');
+            const foraLink = doc.getElementById('btn-forafile');
+            const up4everLink = doc.getElementById('btn-up4ever');
+            const usersdriveLink = doc.getElementById('btn-usersdrive');
+
+            if (gdriveLink) gdriveLink.setAttribute('href', state.gdrive);
+            if (onedriveLink) onedriveLink.setAttribute('href', state.onedrive);
+            if (mediafireLink) mediafireLink.setAttribute('href', state.mediafire);
+            if (megaLink) megaLink.setAttribute('href', state.mega);
+            if (subscribeBtn) subscribeBtn.setAttribute('href', state.ytChannel);
+            if (backupLink) backupLink.setAttribute('href', state.backup);
+            if (multiupLink) multiupLink.setAttribute('href', state.multiup);
+            if (anonfilesLink) anonfilesLink.setAttribute('href', state.anonfilesnew);
+            if (vikingLink) vikingLink.setAttribute('href', state.vikingfile);
+            if (mega4Link) mega4Link.setAttribute('href', state.mega4upload);
+            if (foraLink) foraLink.setAttribute('href', state.forafile);
+            if (up4everLink) up4everLink.setAttribute('href', state.up4ever);
+            if (usersdriveLink) usersdriveLink.setAttribute('href', state.usersdrive);
+
+            // Re-apply static label values to DOM components
+            const versionParts = state.version.split('.');
+            const shortVersion = versionParts.length >= 2 ? (versionParts[0] + '.' + versionParts[1]) : state.version;
+
+            if (doc.getElementById('hero-version-stat')) doc.getElementById('hero-version-stat').innerText = shortVersion;
+            if (doc.getElementById('table-version')) doc.getElementById('table-version').innerText = state.version;
+            if (doc.getElementById('table-size')) doc.getElementById('table-size').innerText = state.size;
+            if (doc.getElementById('table-password')) doc.getElementById('table-password').innerText = state.password;
+
+            // Reset the lock screens when exporting so they force locks for the visitors!
+            const exportedOverlay = doc.getElementById('lock-gate');
+            const exportedWrapper = doc.getElementById('downloads-content-wrapper');
+            if (exportedOverlay) {
+                exportedOverlay.style.display = '';
+                exportedOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            }
+            if (exportedWrapper) {
+                exportedWrapper.classList.add('blur-md', 'select-none', 'pointer-events-none');
+            }
+
+            const exportedPassBtn = doc.getElementById('btn-unlock-password');
+            const exportedPassText = doc.getElementById('unlocked-password-el');
+            if (exportedPassBtn) {
+                exportedPassBtn.style.display = '';
+                exportedPassBtn.classList.remove('opacity-0', 'pointer-events-none');
+            }
+            if (exportedPassText) {
+                exportedPassText.classList.add('hidden');
+            }
+
+            // Compile back into full valid Document
+            const cleanedCode = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+
+            // Copy to Clipboard (utilizing textarea for perfect iframe sandbox compliance)
+            const textarea = document.createElement('textarea');
+            textarea.value = cleanedCode;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            const successMsg = i18n[state.lang].toastSuccess;
+            const errorMsg = i18n[state.lang].toastError;
+
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast(errorMsg);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Initialize Page configurations on Window Load
+        window.onload = function() {
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            loadSavedState();
+            applyLanguage();
+            initLiveCounter();
+
+            // Auto-unlock panel if session was already validated
+            if (sessionStorage.getItem('mobiledit_admin_authenticated') === 'true') {
+                document.getElementById('customizer-panel').classList.remove('hidden');
+            }
+
+            // Check if links were already unlocked in this session
+            if (sessionStorage.getItem('mobiledit_links_unlocked') === 'true') {
+                unlockLinks(true);
+            }
+
+            // Check if password was already unlocked in this session
+            if (sessionStorage.getItem('mobiledit_password_unlocked') === 'true') {
+                unlockPassword(true);
+            }
+        }
+    </script>
+</body>
+</html>
